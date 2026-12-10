@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta name="google-site-verification" content="gjg2mu1fUNtteGwDFM_7z6YcWFoPh-QkUf8FoJKgcFc" /><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Sum or Count Cells by Color in Google Sheets (3 Ways)</title><meta name="description" content="Google Sheets has no SUMBYCOLOR function. Here are three ways to sum or count cells by fill or text color, including one where totals update when colors change.">
+<link rel="canonical" href="https://plainwork-apps.github.io/how-to-sum-count-by-color-google-sheets.html"><style>
+body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#202124;line-height:1.6;background:#fafafa}
+header,main,footer{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding-top:32px} header a{color:#202124;text-decoration:none;font-weight:700;font-size:20px}
+main{padding-bottom:24px} h1{font-size:30px;margin:28px 0 8px} h2{font-size:21px;margin-top:28px}
+.card{background:#fff;border:1px solid #dadce0;border-radius:12px;padding:20px;display:flex;gap:18px;align-items:flex-start;margin-top:20px}
+.card img{width:72px;height:72px;border-radius:14px} .muted{color:#5f6368}
+a{color:#1e7854} footer{border-top:1px solid #dadce0;padding:16px 20px 40px;font-size:14px;color:#5f6368}
+ul,ol{padding-left:22px} pre{background:#fff;border:1px solid #dadce0;border-radius:8px;padding:14px;overflow-x:auto;font-size:14px;line-height:1.45} code{font-family:Menlo,Consolas,monospace;font-size:0.92em} .cta{background:#e6f4ea;border:1px solid #b7dfc4;border-radius:12px;padding:16px 20px;margin-top:24px} .date{color:#5f6368;font-size:14px}
+</style></head><body>
+<header><a href="index.html">Plainwork Apps</a></header>
+<main>
+<h1>How to sum or count cells by color in Google Sheets</h1>
+<p class="date">Plainwork Apps guide · December 2026</p>
+<p>You've color-coded a sheet (green for paid, red for overdue, yellow for pending) and now you want a total for each color. Google Sheets has no built-in SUMBYCOLOR or COUNTBYCOLOR function, so you need a workaround. Here are three ways to do it, from no-setup to fully automatic.</p>
+
+<h2>Method 1: Filter by color and use SUBTOTAL (no add-ons)</h2>
+<p>This works in any spreadsheet and takes about a minute.</p>
+<ol>
+<li>Click any cell in your table, then choose <b>Data &gt; Create a filter</b>.</li>
+<li>Click the filter icon in the header of the column you colored, then choose <b>Filter by color &gt; Fill color</b> (or <b>Text color</b>) and pick a color.</li>
+<li>In a cell outside the table, enter <code>=SUBTOTAL(109, B2:B200)</code> to add up the visible cells, or <code>=SUBTOTAL(103, B2:B200)</code> to count them. Change B2:B200 to your own range.</li>
+</ol>
+<p>SUBTOTAL skips rows the filter hides, so the result is the total for the color you picked.</p>
+<p><b>The catch:</b> you only see one color at a time, and you have to change the filter each time you want a different total. It's fine for a quick check, but not for a summary that stays on the sheet.</p>
+
+<h2>Method 2: Write your own custom function (Apps Script)</h2>
+<p>If you're comfortable with code, you can open <b>Extensions &gt; Apps Script</b> and write a custom function that reads each cell's background with <code>getBackgrounds()</code> and adds up the matching ones.</p>
+<p><b>The catch:</b> Google Sheets only recalculates a custom function when the values it points at change. Changing a cell's color isn't a value change, so your color totals go stale. You'd have to retype the formula, or edit a number in the range, to make them update. This is the most common complaint about color-sum tools in general.</p>
+
+<h2>Method 3: Use the Sum &amp; Count by Color add-on (automatic)</h2>
+<p><a href="sum-count-by-color.html">Sum &amp; Count by Color</a> adds five functions to Google Sheets: SUMBYCOLOR, COUNTBYCOLOR, AVERAGEBYCOLOR, SUMBYFONTCOLOR and COUNTBYFONTCOLOR. You point at a sample cell with the color you want, or type a hex code such as "#ff0000":</p>
+<pre><code>=SUMBYCOLOR(B2:B200, D1, ColorTick)
+=COUNTBYCOLOR(B2:B200, "#ff0000", ColorTick)</code></pre>
+<p>The difference is that the results <b>update by themselves when someone changes a color</b>, usually within 10 to 20 seconds. A formula builder in the sidebar writes the formula for you, so you don't need to remember the syntax.</p>
+<p>Good to know: colors you set yourself are counted. Colors that come only from conditional formatting aren't, because Google doesn't let add-ons read those.</p>
+<div class="cta"><b>Get Sum &amp; Count by Color:</b> The add-on is in Google's review now. As soon as Google approves it, this page will link straight to it in the Google Workspace Marketplace. Questions in the meantime: <a href="mailto:the.normal.guy.ai@gmail.com">the.normal.guy.ai@gmail.com</a>.</div>
+
+<h2>Which method should you use?</h2>
+<ul>
+<li><b>One quick total, once:</b> filter by color plus SUBTOTAL.</li>
+<li><b>You enjoy scripting and colors rarely change:</b> a custom function.</li>
+<li><b>Totals that stay on the sheet and stay right as colors change:</b> the add-on.</li>
+</ul>
+<p class="muted">See also: <a href="how-to-move-row-when-done-google-sheets.html">How to move a row to another tab when it's marked Done</a>.</p>
+</main>
+<footer>Plainwork Apps · <a href="index.html">Home</a> · <a href="guides.html">Guides</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms of service</a> · <a href="mailto:the.normal.guy.ai@gmail.com">the.normal.guy.ai@gmail.com</a></footer>
+</body></html>

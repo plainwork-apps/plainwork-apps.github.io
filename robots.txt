@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://plainwork-apps.github.io/sitemap.xml

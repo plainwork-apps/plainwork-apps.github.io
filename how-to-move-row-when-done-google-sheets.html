@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta name="google-site-verification" content="gjg2mu1fUNtteGwDFM_7z6YcWFoPh-QkUf8FoJKgcFc" /><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Move a Row to Another Tab When Marked Done in Google Sheets</title><meta name="description" content="Three ways to move a row to an Archive or Completed tab when its status is Done or its checkbox is ticked in Google Sheets: FILTER, an onEdit script, or an add-on.">
+<link rel="canonical" href="https://plainwork-apps.github.io/how-to-move-row-when-done-google-sheets.html"><style>
+body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#202124;line-height:1.6;background:#fafafa}
+header,main,footer{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding-top:32px} header a{color:#202124;text-decoration:none;font-weight:700;font-size:20px}
+main{padding-bottom:24px} h1{font-size:30px;margin:28px 0 8px} h2{font-size:21px;margin-top:28px}
+.card{background:#fff;border:1px solid #dadce0;border-radius:12px;padding:20px;display:flex;gap:18px;align-items:flex-start;margin-top:20px}
+.card img{width:72px;height:72px;border-radius:14px} .muted{color:#5f6368}
+a{color:#1e7854} footer{border-top:1px solid #dadce0;padding:16px 20px 40px;font-size:14px;color:#5f6368}
+ul,ol{padding-left:22px} pre{background:#fff;border:1px solid #dadce0;border-radius:8px;padding:14px;overflow-x:auto;font-size:14px;line-height:1.45} code{font-family:Menlo,Consolas,monospace;font-size:0.92em} .cta{background:#e6f4ea;border:1px solid #b7dfc4;border-radius:12px;padding:16px 20px;margin-top:24px} .date{color:#5f6368;font-size:14px}
+</style></head><body>
+<header><a href="index.html">Plainwork Apps</a></header>
+<main>
+<h1>How to move a row to another tab when it's marked Done in Google Sheets</h1>
+<p class="date">Plainwork Apps guide · December 2026</p>
+<p>You keep a task list, tracker or pipeline in Google Sheets, and finished rows pile up at the top. What you want: when a row's status becomes "Done" (or its checkbox gets ticked), that row moves to an Archive or Completed tab on its own. Google Sheets can't do this out of the box, but there are three ways to get close.</p>
+
+<h2>Method 1: Show finished rows on another tab with FILTER (no code)</h2>
+<p>On your Archive tab, enter this in cell A2, with your headers in row 1. Change "Tasks", the range and the column to match your sheet:</p>
+<pre><code>=FILTER(Tasks!A2:E, Tasks!D2:D = "Done")</code></pre>
+<p>Every row whose column D says Done appears on the Archive tab, and updates live.</p>
+<p><b>The catch:</b> this is a mirror, not a move. The rows stay on your main tab, so it doesn't clean anything up. If the original row is deleted, it disappears from the Archive too.</p>
+
+<h2>Method 2: Write an onEdit script (Apps Script)</h2>
+<p>Open <b>Extensions &gt; Apps Script</b>, paste this, and save. It assumes a tab named <b>Tasks</b> with the status in column D (column 4), and an existing tab named <b>Archive</b>:</p>
+<pre><code>function onEdit(e) {
+  const sheet = e.range.getSheet();
+  if (sheet.getName() !== 'Tasks') return;
+  if (e.range.getColumn() !== 4 || e.range.getRow() &lt; 2) return;
+  if (e.value !== 'Done') return;
+  const row = e.range.getRow();
+  const values = sheet.getRange(row, 1, 1, sheet.getLastColumn()).getValues()[0];
+  e.source.getSheetByName('Archive').appendRow(values);
+  sheet.deleteRow(row);
+}</code></pre>
+<p>For a checkbox column, change <code>'Done'</code> to <code>'TRUE'</code>.</p>
+<p><b>The catches:</b></p>
+<ul>
+<li>It only reacts when you edit one cell at a time. If you paste "Done" into several rows at once, nothing moves.</li>
+<li>It breaks if someone renames the Tasks or Archive tab, or inserts a column so the status is no longer in column D.</li>
+<li>It doesn't add a "moved on" date, and rows that were already Done before you added the script stay put.</li>
+<li>Everyone who shares the sheet sees and can change the script.</li>
+</ul>
+
+<h2>Method 3: Use the Move Rows When Done add-on (no code)</h2>
+<p><a href="move-rows-when-done.html">Move Rows When Done</a> does the same job from a sidebar, with no script to maintain:</p>
+<ul>
+<li>Pick the tab and column to watch, the value that means finished (Done, Complete, Won, a ticked checkbox) and where the row should go.</li>
+<li>Move the row, or copy it and keep the original.</li>
+<li>Optionally stamp the date and time it moved.</li>
+<li>Pasting Done into several rows at once works, and so does renaming the tabs later.</li>
+<li>One click applies the rule to rows that were already marked Done.</li>
+</ul>
+<div class="cta"><b>Get Move Rows When Done:</b> The add-on is in Google's review now. As soon as Google approves it, this page will link straight to it in the Google Workspace Marketplace. Questions in the meantime: <a href="mailto:the.normal.guy.ai@gmail.com">the.normal.guy.ai@gmail.com</a>.</div>
+
+<h2>Which method should you use?</h2>
+<ul>
+<li><b>You only need to see finished items somewhere else:</b> FILTER.</li>
+<li><b>You're comfortable maintaining a script:</b> onEdit.</li>
+<li><b>You want rows to actually move, reliably, without code:</b> the add-on.</li>
+</ul>
+<p class="muted">See also: <a href="how-to-sum-count-by-color-google-sheets.html">How to sum or count cells by color</a>.</p>
+</main>
+<footer>Plainwork Apps · <a href="index.html">Home</a> · <a href="guides.html">Guides</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms of service</a> · <a href="mailto:the.normal.guy.ai@gmail.com">the.normal.guy.ai@gmail.com</a></footer>
+</body></html>
